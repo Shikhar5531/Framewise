@@ -2,7 +2,7 @@
 streamlit>=1.41
 
 # Online media download and audio conversion
-yt-dlp[default]
+yt-dlp[default,deno]
 pydub
 
 # Local multilingual transcription
