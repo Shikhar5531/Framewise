@@ -1,0 +1,22 @@
+# User interface
+streamlit>=1.41
+
+# Online media download and audio conversion
+yt-dlp[default]
+pydub
+
+# Local multilingual transcription
+openai-whisper
+
+# LangChain + Gemini + ChromaDB
+langchain-core
+langchain-text-splitters
+langchain-google-genai
+langchain-chroma
+langchain-huggingface
+sentence-transformers
+chromadb
+rank-bm25
+
+# Configuration
+python-dotenv

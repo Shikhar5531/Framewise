@@ -1,0 +1,52 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python environments, caches, and test artifacts
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local media, downloads, and intermediate processing files
+downloads/
+vector_db/
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.mov
+*.mkv
+*.m4v
+*.avi
+*.webm
+*.flac
+*.ogg
+*.aac
+*.wma
+*.opus
+
+# Model and ML caches
+.cache/
+.huggingface/
+torch_cache/
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
