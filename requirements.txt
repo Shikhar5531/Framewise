@@ -4,6 +4,7 @@ streamlit>=1.41
 # Online media download and audio conversion
 yt-dlp[default,deno]
 pydub
+audioop-lts; python_version >= "3.13"
 
 # Local multilingual transcription
 openai-whisper
