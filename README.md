@@ -1,10 +1,10 @@
-# Framewise
+# Framewise 🎬
 
 **Every moment. Understood.**
 
 Framewise is an AI-powered video and audio intelligence application. It converts recordings into timestamped transcripts, concise summaries, and searchable knowledge you can explore through conversational questions.
 
-## What it does
+## 🧠 What it does
 
 - **Accepts media:** process a YouTube link, another URL supported by `yt-dlp`, or a local video/audio upload.
 - **Transcribes speech:** runs OpenAI Whisper locally, automatically detects the spoken language, and retains the original language rather than translating it by default.
@@ -16,7 +16,7 @@ Framewise is an AI-powered video and audio intelligence application. It converts
 
 > **Current scope:** Framewise analyses the spoken content of a recording. It does not currently interpret video frames, identify objects, or perform visual scene understanding.
 
-## How it works
+## ⚙️ How it works
 
 ```mermaid
 flowchart TD
@@ -45,7 +45,7 @@ The two rankings are combined using Reciprocal Rank Fusion (RRF). The RAG answer
 
 A SHA-256 fingerprint identifies the indexed transcript and timestamp payload. Reprocessing an identical recording can reuse its existing Chroma collection instead of creating another copy.
 
-## Technology stack
+## 🛠️ Technology stack
 
 | Area | Technology |
 |---|---|
@@ -65,7 +65,7 @@ Framewise/
 ├── app.py                         # Streamlit application
 ├── main.py                        # Optional command-line pipeline
 ├── requirements.txt               # Python dependencies
-├── packages.txt                   # System packages for Streamlit Community Cloud
+├── packages.txt                   # System package configuration (FFmpeg)
 ├── .env.example                   # Local environment-variable template
 ├── .gitignore
 ├── core/
@@ -89,7 +89,7 @@ Framewise/
 
 Whisper runs locally. It can use CUDA when a compatible PyTorch installation and supported NVIDIA GPU are available; otherwise, it runs on CPU. The E5 embedding model is configured to run on CPU.
 
-## Local installation
+## 🚀 Local installation
 
 ### 1. Get the code
 
@@ -176,7 +176,7 @@ streamlit run app.py
 
 Streamlit will display a local URL in the terminal. Open it in your browser.
 
-## Using the app
+## Using Framewise locally
 
 1. Choose **Video or audio URL** or **Upload a video or audio file**.
 2. Paste a URL or select a local media file.
@@ -186,17 +186,17 @@ Streamlit will display a local URL in the terminal. Open it in your browser.
 6. Ask questions in **Chat with your media**. Answers are based on retrieved transcript passages and may include source-time ranges.
 7. For a video, enter a transcript time such as `12:34` in **Jump to a timestamp** and submit it to reposition the player.
 
-## Data, storage, and privacy
+## Local data, storage, and privacy
 
 - Uploaded files, downloaded media, converted WAV files, and audio chunks are written under `downloads/`.
 - ChromaDB's persistent local index is written under `vector_db/`.
 - These folders are excluded from Git by `.gitignore`. They are created locally as the app runs and are not included in this source repository.
 - Whisper transcription and E5 embedding generation run locally. The transcript is sent to the configured Gemini API for title generation, summarisation, and question answering. Do not process confidential recordings unless you are comfortable with the applicable service and data-handling terms.
-- The app does not currently provide user accounts, authentication, or multi-user data isolation. Treat a public deployment as a shared service, not as a private workspace.
+- The project does not currently provide user accounts, authentication, or per-user data isolation. Anyone using the same running instance shares its local workspace, so it should not be treated as a private multi-user service.
 
 To remove local processing files, stop the app and remove `downloads/`. To remove the local Chroma index as well, remove `vector_db/`. Removing `vector_db/` deletes all locally stored transcript indexes, so do this only when you are sure you no longer need them.
 
-## Testing
+## 🧪 Testing
 
 Run the included helper tests:
 
@@ -212,10 +212,23 @@ You can also run a syntax compilation check:
 python -m compileall -q app.py main.py core utils tests
 ```
 
-## Notes and limitations
+## ⚠️ Notes and limitations
 
-- First-time use downloads Whisper and E5 model weights; this can take time and use substantial disk space.
-- Long recordings require local CPU/GPU time and temporary storage for converted audio and chunks.
-- The app relies on FFmpeg for media conversion. Some online platforms may change their access or extraction requirements, so URL support can vary over time.
-- YouTube timestamp links are supported for YouTube sources. Local uploaded videos can be repositioned in the in-app player. Other URL types may be analysed without an embedded player, depending on the URL format and hosting site.
-- The local ChromaDB index is intentionally excluded from Git and is not shared when someone clones the repository.
+- **Initial model downloads:** first-time use downloads Whisper and E5 model weights, which can take time and consume substantial disk space.
+- **Computational requirements:** processing long recordings requires local CPU/GPU resources and temporary storage for converted audio files and chunks.
+- **Media compatibility:** Framewise relies on FFmpeg for media conversion. Changes in third-party platform access or extraction requirements may occasionally affect URL compatibility.
+- **Timestamp and playback support:** clickable YouTube timestamp links are supported for YouTube sources, while uploaded local videos can be repositioned using the in-app player. Other URL types may be analysed without embedded playback, depending on their format and hosting platform.
+- **Local database storage:** the ChromaDB index is stored locally and intentionally excluded from Git. Transcript indexes are therefore not shared when someone clones the repository.
+- **Multilingual transcription performance:** Whisper supports multiple languages, but transcription speed and recognition quality can vary by language, accent, and recording conditions. The current setup has been primarily tested with English; non-English recordings may take longer to transcribe.
+- **Whisper model selection:** the model size can be configured through `WHISPER_MODEL` according to the memory and computational resources available on the user's system. Larger models generally require more RAM/VRAM and processing time, whereas smaller models are lighter and faster.
+- **Gemini model and API costs:** the project is currently configured to use `gemini-3.5-flash-lite` as a cost-conscious option. Newer or paid models were not selected by default because of API cost considerations. Users can change `GEMINI_MODEL` to another model supported by their API access; availability, quotas, and pricing may change.
+
+## 🔭 Future work
+
+Potential directions for future development include:
+
+- **Visual video understanding:** extend Framewise beyond speech transcription by analysing selected video frames for scene context and visual information.
+- **Broader media compatibility:** improve support for additional online platforms and provide more consistent playback and timestamp navigation across media sources.
+- **Expanded language evaluation:** evaluate transcription quality and performance across more languages, accents, and recording conditions.
+- **Persistent storage options:** explore ways to preserve uploaded media and transcript indexes when running Framewise in environments where local files may not persist.
+- **Backend and deployment learning:** develop a more robust backend and deployment workflow as the project evolves.
