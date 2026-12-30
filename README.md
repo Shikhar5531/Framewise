@@ -220,8 +220,6 @@ python -m compileall -q app.py main.py core utils tests
 - **Timestamp and playback support:** clickable YouTube timestamp links are supported for YouTube sources, while uploaded local videos can be repositioned using the in-app player. Other URL types may be analysed without embedded playback, depending on their format and hosting platform.
 - **Local database storage:** the ChromaDB index is stored locally and intentionally excluded from Git. Transcript indexes are therefore not shared when someone clones the repository.
 - **Multilingual transcription performance:** Whisper supports multiple languages, but transcription speed and recognition quality can vary by language, accent, and recording conditions. The current setup has been primarily tested with English; non-English recordings may take longer to transcribe.
-- **Whisper model selection:** the model size can be configured through `WHISPER_MODEL` according to the memory and computational resources available on the user's system. Larger models generally require more RAM/VRAM and processing time, whereas smaller models are lighter and faster.
-- **Gemini model and API costs:** the project is currently configured to use `gemini-3.5-flash-lite` as a cost-conscious option. Newer or paid models were not selected by default because of API cost considerations. Users can change `GEMINI_MODEL` to another model supported by their API access; availability, quotas, and pricing may change.
 
 ## 🔭 Future work
 
@@ -231,4 +229,4 @@ Potential directions for future development include:
 - **Broader media compatibility:** improve support for additional online platforms and provide more consistent playback and timestamp navigation across media sources.
 - **Expanded language evaluation:** evaluate transcription quality and performance across more languages, accents, and recording conditions.
 - **Persistent storage options:** explore ways to preserve uploaded media and transcript indexes when running Framewise in environments where local files may not persist.
-- **Backend and deployment learning:** develop a more robust backend and deployment workflow as the project evolves.
+- **Backend and deployment:** develop a more robust backend and deployment workflow as the project evolves.
