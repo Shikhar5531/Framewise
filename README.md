@@ -229,4 +229,3 @@ Potential directions for future development include:
 - **Broader media compatibility:** improve support for additional online platforms and provide more consistent playback and timestamp navigation across media sources.
 - **Expanded language evaluation:** evaluate transcription quality and performance across more languages, accents, and recording conditions.
 - **Persistent storage options:** explore ways to preserve uploaded media and transcript indexes when running Framewise in environments where local files may not persist.
-- **Backend and deployment:** develop a more robust backend and deployment workflow as the project evolves.
