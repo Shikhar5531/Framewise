@@ -219,7 +219,7 @@ python -m compileall -q app.py main.py core utils tests
 - **Media compatibility:** Framewise relies on FFmpeg for media conversion. Changes in third-party platform access or extraction requirements may occasionally affect URL compatibility.
 - **Timestamp and playback support:** clickable YouTube timestamp links are supported for YouTube sources, while uploaded local videos can be repositioned using the in-app player. Other URL types may be analysed without embedded playback, depending on their format and hosting platform.
 - **Local database storage:** the ChromaDB index is stored locally and intentionally excluded from Git. Transcript indexes are therefore not shared when someone clones the repository.
-- **Multilingual transcription performance:** Whisper supports multiple languages, but transcription speed and recognition quality can vary by language, accent, and recording conditions. The current setup has been primarily tested with English; non-English recordings may take longer to transcribe.
+- **Multilingual transcription performance:** Whisper supports multiple languages, but transcription speed and recognition quality can vary by language, accent, and recording conditions. Specifically, non-English recordings may take longer to transcribe.
 
 ## 🔭 Future work
 
